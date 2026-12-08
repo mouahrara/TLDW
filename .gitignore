@@ -1,0 +1,5 @@
+.env
+key.pem
+dist
+node_modules
+web-ext-artifacts

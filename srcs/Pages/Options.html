@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>TLDW</title>
+	<link rel="stylesheet" href="Pages.css">
+</head>
+<body>
+	<header>
+		<img src="../icons/icon-96.png" alt="" width="48" height="48">
+		<div>
+			<h1>TLDW</h1>
+			<p class="hint" data-i18n="settings"></p>
+		</div>
+	</header>
+	<section id="permissions" class="warning" hidden>
+		<div class="row">
+			<span>
+				<strong data-i18n="permissionTitle"></strong>
+				<span class="hint" data-i18n="permissionMissing"></span>
+			</span>
+			<button id="grant" type="button" data-i18n="grantAccess"></button>
+		</div>
+	</section>
+	<section id="destination">
+		<h2 data-i18n="optionService"></h2>
+		<div id="assistants" class="choices" role="radiogroup"></div>
+	</section>
+	<section>
+		<label class="row">
+			<span>
+				<strong data-i18n="optionCopyOnly"></strong>
+				<span class="hint" data-i18n="optionCopyOnlyHint"></span>
+			</span>
+			<input id="copyOnly" type="checkbox" role="switch">
+		</label>
+	</section>
+	<section>
+		<div class="row">
+			<strong id="languageLabel" data-i18n="optionLanguage"></strong>
+			<div id="language" class="dropdown"></div>
+		</div>
+	</section>
+	<section>
+		<div class="heading">
+			<h2 data-i18n="optionTemplate"></h2>
+			<p id="templateError" class="error" data-i18n="errorTemplate" hidden></p>
+		</div>
+		<textarea id="template" spellcheck="false" aria-describedby="templateError"></textarea>
+		<p class="hint" data-i18n="optionTemplateHint"></p>
+		<button id="reset" type="button" data-i18n="resetTemplate"></button>
+	</section>
+	<script src="../Options.js"></script>
+</body>
+</html>

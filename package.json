@@ -1,0 +1,36 @@
+{
+	"name": "tldw",
+	"version": "1.0.0",
+	"description": "TLDW summarizes YouTube videos using an AI service",
+	"license": "GPL-3.0-or-later",
+	"author": "mouahrara",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"build": "node scripts/Build.ts",
+		"typecheck": "tsc",
+		"lint": "eslint . && web-ext lint --source-dir dist/firefox --self-hosted",
+		"test": "vitest run",
+		"check": "npm run typecheck && npm run build && npm run lint && npm run test",
+		"package": "npm run check && node scripts/Build.ts --zip",
+		"release": "node --env-file-if-exists=.env scripts/Release.ts",
+		"start:firefox": "npm run build && web-ext run --source-dir dist/firefox --start-url https://www.youtube.com",
+		"start:chromium": "npm run build && web-ext run --target chromium --source-dir dist/chromium --start-url https://www.youtube.com"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@stylistic/eslint-plugin": "^6.1.0",
+		"@types/chrome": "^0.3.10",
+		"@types/node": "^26.6.11",
+		"esbuild": "^0.28.2",
+		"eslint": "^10.16.0",
+		"happy-dom": "^21.0.4",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.75.0",
+		"vitest": "^5.1.2",
+		"web-ext": "^10.9.0"
+	}
+}
